@@ -1,5 +1,15 @@
 #include "robot-test.h"
 
+void robotInit() {
+  pinMode(IN1, OUTPUT);  // настраиваем пины управления моторами как выходы
+  pinMode(IN2, OUTPUT);
+  pinMode(IN3, OUTPUT);
+  pinMode(IN4, OUTPUT);
+
+  pinMode(TRIG, OUTPUT);  // TRIG — запускаем измерение
+  pinMode(ECHO, INPUT);   // ECHO — принимаем импульс эха
+}
+
 void motors(int16_t speed1, int16_t speed2) {  // первый аргумент управляет левым мотором, второй — правым
   speed1 = constrain(speed1, -255, 255);       // ограничиваем команду диапазоном от -255 до 255
   speed2 = constrain(speed2, -255, 255);

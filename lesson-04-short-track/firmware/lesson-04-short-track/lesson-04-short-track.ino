@@ -30,6 +30,44 @@ void motors(int16_t speed1, int16_t speed2) {  // первый аргумент 
   }
 }
 
+void followLine() {
+  const int16_t speed = 150;
+  const float kp = 0.18;
+  const float kd = 1.0;
+  const float ki = 0.002;
+  static int16_t errOld = 0;    // ошибка на предыдущем шаге
+  static float integral = 0.0;  // сумма ошибок с начала заезда
+
+  // Ошибка положения: показание левого датчика минус показание правого.
+  int16_t err = analogRead(LEFT_SENS) - analogRead(RIGHT_SENS);
+
+  // Для Д-составляющей находим изменение ошибки, для И-составляющей накапливаем сумму.
+  int16_t dErr = err - errOld;
+  errOld = err;
+  integral = integral + err;
+  integral = constrain(integral, -25000.0, 25000.0);  // предел при ki = 0.002
+
+  // Управляющее воздействие складывается из трех составляющих: П, И и Д.
+  float control = kp * err + ki * integral + kd * dErr;
+  int16_t left = constrain(speed + control, -255, 255);
+  int16_t right = constrain(speed - control, -255, 255);
+  motors(left, right);
+  delay(10);
+}
+
+uint16_t crossRoad() {
+  const int16_t threshold = 500;
+  static uint16_t count = 0;
+  bool isCross = analogRead(LEFT_SENS) < threshold && analogRead(RIGHT_SENS) < threshold;
+  static bool wasCross = isCross;  // стартовую отметку не считаем въездом
+
+  if (isCross && !wasCross) {
+    count = count + 1;
+  }
+  wasCross = isCross;
+  return count;
+}
+
 float distanceCm() {
   digitalWrite(TRIG, LOW);
   delayMicroseconds(2);
@@ -58,9 +96,8 @@ void loop() {
   Serial.println(distanceCm());
   delay(100);
 
-  // TODO 2: перенесите свои followLine() и crossRoad() с настройками из урока 03.
-  // Замените диагностику движением по часовой стрелке до остановки на первом X.
-  // TODO 3: проверьте три направления и выберите ветвь по положению кубика.
-  // TODO 4: после выезда с X считайте перекрестки и остановитесь на финише.
+  // TODO 2: вместо диагностики вызывайте followLine() и crossRoad(). Остановитесь на первом X.
+  // TODO 3: на X проверьте дальномером три направления, выберите ветвь и вернитесь на линию.
+  // TODO 4: после выезда с X остановитесь на первом новом перекрестке для левой ветви, на третьем — для остальных.
   // TODO 5: проверьте одну программу в трех заездах: с кубиком слева, с кубиком справа и без кубика.
 }

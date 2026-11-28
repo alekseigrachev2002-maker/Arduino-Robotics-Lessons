@@ -28,9 +28,9 @@ void motors(int16_t speed1, int16_t speed2) {  // первый аргумент 
 }
 
 void followLine() {
-  // TODO 1: настройте ПД (урок 02) и подберите ki на длинной дуге.
+  // TODO 1: оставьте kp и kd заданными и подберите ki на длинной дуге.
   const int16_t speed = 150;
-  const float kp = 0.2;
+  const float kp = 0.18;
   const float kd = 1.0;
   const float ki = 0.0;
   static int16_t errOld = 0;    // ошибка на предыдущем шаге
