@@ -41,9 +41,8 @@ void followLine() {
 
   // Управляющее воздействие складывается из трех составляющих: П, И и Д.
   float control = kp * err + ki * integral + kd * dErr;
-  int16_t left = constrain(speed + control, -255, 255);
-  int16_t right = constrain(speed - control, -255, 255);
-  motors(left, right);
+  // motors() ограничивает команды обоих моторов диапазоном от -255 до 255.
+  motors(speed + control, speed - control);
   delay(10);
 }
 ```
