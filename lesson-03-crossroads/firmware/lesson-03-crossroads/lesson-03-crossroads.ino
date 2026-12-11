@@ -1,10 +1,10 @@
-#define IN1 11  // пины левого мотора, ШИМ
-#define IN2 6
-#define IN3 5  // пины правого мотора, ШИМ
-#define IN4 3
+constexpr uint8_t IN1 = 11;  // пины левого мотора, ШИМ
+constexpr uint8_t IN2 = 6;
+constexpr uint8_t IN3 = 5;  // пины правого мотора, ШИМ
+constexpr uint8_t IN4 = 3;
 
-#define LEFT_SENS A0   // пин левого датчика линии
-#define RIGHT_SENS A1  // пин правого датчика линии
+constexpr uint8_t LEFT_SENS = A0;   // пин левого датчика линии
+constexpr uint8_t RIGHT_SENS = A1;  // пин правого датчика линии
 
 void motors(int16_t speed1, int16_t speed2) {  // первый аргумент управляет левым мотором, второй — правым
   speed1 = constrain(speed1, -255, 255);       // ограничиваем команду диапазоном от -255 до 255
@@ -28,7 +28,7 @@ void motors(int16_t speed1, int16_t speed2) {  // первый аргумент 
 }
 
 void followLine() {
-  // TODO 1: оставьте kp и kd заданными и подберите ki на длинной дуге.
+  // TODO 1: проверьте kp и kd, затем подберите ki на длинной дуге.
   const int16_t speed = 150;
   const float kp = 0.18;
   const float kd = 1.0;
@@ -54,13 +54,15 @@ void followLine() {
 
 uint16_t crossRoad() {
   const int16_t threshold = 500;  // TODO 2: выберите порог черного по измерениям обоих датчиков.
-  uint16_t count = 0;
-  static bool wasCross = false;
-  bool isCross = analogRead(LEFT_SENS) < threshold && analogRead(RIGHT_SENS) < threshold;
   // TODO 3: исправьте три ошибки в счетчике. Один въезд — один отсчет.
-  if (isCross) {
+  bool isCross = analogRead(LEFT_SENS) < threshold && analogRead(RIGHT_SENS) < threshold;
+  static bool wasCross = false;
+  uint16_t count = 0;  // в этой строчке есть ошибка
+
+  if (isCross) {  // и в этой тоже
     count = count + 1;
   }
+  // а здесь чего-то не хватает
   return count;
 }
 

@@ -1,16 +1,16 @@
 #pragma once
 #include <Arduino.h>
 
-#define IN1 11  // пины левого мотора, ШИМ
-#define IN2 6
-#define IN3 5  // пины правого мотора, ШИМ
-#define IN4 3
+constexpr uint8_t IN1 = 11;  // пины левого мотора, ШИМ
+constexpr uint8_t IN2 = 6;
+constexpr uint8_t IN3 = 5;  // пины правого мотора, ШИМ
+constexpr uint8_t IN4 = 3;
 
-#define LEFT_SENS A0   // пин левого датчика линии
-#define RIGHT_SENS A1  // пин правого датчика линии
+constexpr uint8_t LEFT_SENS = A0;   // пин левого датчика линии
+constexpr uint8_t RIGHT_SENS = A1;  // пин правого датчика линии
 
-#define TRIG 12  // цифровые пины HC-SR04
-#define ECHO 13
+constexpr uint8_t TRIG = 12;  // цифровые пины HC-SR04
+constexpr uint8_t ECHO = 13;
 
 void robotInit();
 void motors(int16_t speed1, int16_t speed2);
