@@ -42,7 +42,7 @@
 3. Запустите `driveTest(150, 2000)`. Оцените отклонение робота от прямолинейного движения и расстояние, пройденное после выключения моторов.
 4. С помощью `lineSensors()` и `distance()` проверьте работу датчиков линии и дальномера.
 
-[Скетч-заготовка для проверки робота](firmware/lesson-00-robot-test/lesson-00-robot-test.ino)
+[Тестовый скетч для проверки робота](firmware/lesson-00-robot-test/lesson-00-robot-test.ino)
 
 Рядом лежат [robot-test.h](firmware/lesson-00-robot-test/robot-test.h) с объявлениями функций и [robot-test.cpp](firmware/lesson-00-robot-test/robot-test.cpp) с их реализацией.
 
